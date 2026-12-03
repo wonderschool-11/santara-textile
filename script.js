@@ -26,19 +26,19 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-document.getElementById('enquiry-form').addEventListener('submit', (event) => {
+const enquiryForm = document.getElementById('enquiry-form');
+enquiryForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
+  if (!enquiryForm.reportValidity()) return;
+
+  const data = new FormData(enquiryForm);
   const subject = encodeURIComponent(`Santara Textile enquiry from ${data.get('name')}`);
   const body = encodeURIComponent(
     `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || 'Not provided'}\nCountry: ${data.get('country') || 'Not provided'}\n\nMessage:\n${data.get('message')}`
   );
   document.getElementById('form-note').textContent = 'Your email app should open with the enquiry prepared. Please send it to complete your enquiry.';
-  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:santaratextile@gmail.com?subject=${subject}&body=${body}`;
 });
-
 
 // Graceful image fallback: never leave broken-image icons in the layout.
 // If an external image cannot load, the surrounding card displays its own
